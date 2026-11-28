@@ -4,7 +4,10 @@ program SpellbookTUI;
 {$H+}{$J-}
 
 uses
-  SysUtils, Classes, Math, Crt, Windows, StrUtils;
+  SysUtils, Classes, Math, Windows, StrUtils;
+
+type
+  TConsoleColour = ();
 
 const
   AppName = 'SpellbookTUI';
@@ -46,6 +49,25 @@ var
   searchMode: TSearchMode;
   wordlist: TStringList;
 
+
+procedure Cls;
+var
+  hOut: HANDLE;
+  info: TCONSOLESCREENBUFFERINFO;
+  origin: TCOORD;
+  cells, written: longword;
+begin
+  flush(output);
+
+  if not GetConsoleScreenBufferInfo(hOut, info) then exit;
+
+  origin.x := 0;
+  origin.y := 0;
+
+  FillConsoleOutputCharacter(hOut, ' ', cells, origin, written);
+  FillConsoleOutputAttribute(hOut, info.wAttributes, cells, origin, written);
+  SetConsoleCursorPosition(hOut, origin);
+end;
 
 function ExeRelative(const filename: string): string;
 begin
