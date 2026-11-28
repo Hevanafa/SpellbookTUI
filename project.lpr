@@ -118,6 +118,19 @@ begin
   SetAttr(DefaultAttr)
 end;
 
+function BufferWidth: longint;
+var
+  info: TCONSOLESCREENBUFFERINFO;
+begin
+  if GetConsoleScreenBufferInfo(hOut, info) then
+    BufferWidth := info.dwSize.x
+  else
+    raise Exception.Create(
+      'Couldn''t query console buffer info: Error code '
+      + IntToStr(GetLastError));
+end;
+
+
 function ExeRelative(const filename: string): string;
 begin
   ExeRelative := ConcatPaths([ExtractFilePath(ParamStr(0)), filename])
