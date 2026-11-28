@@ -317,18 +317,18 @@ begin
       if filtered.count > 0 then begin
         ForegroundColour(DarkYellow);
 
-        if filtered.count > SearchLimit then begin
+        if filtered.count > SearchLimit then
           writeln(
             format(
               'Found %d results (limited to %d):', [
               filtered.Count, SearchLimit
-            ]));
-        end else
+            ]))
+        else
           writeln(format('Found %d results:', [filtered.Count]));
 
+        {
         limit := min(filtered.Count - 1, SearchLimit - 1);
 
-        {
         s := '';
 
         for a:=0 to limit do begin
@@ -340,6 +340,8 @@ begin
 
         writeln(s);
         }
+
+        limit := min(filtered.Count - 1, SearchLimit - 1);
 
         longest := 0;
 
