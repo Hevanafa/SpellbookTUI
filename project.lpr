@@ -316,7 +316,7 @@ begin
       end;
 
       if filtered.count > 0 then begin
-        ForegroundColour(DarkYellow);
+        ForegroundColour(Cyan);
 
         if filtered.count > SearchLimit then
           writeln(
