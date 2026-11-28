@@ -108,6 +108,11 @@ begin
   SetAttr(word((GetAttr and $FFF0) or ord(value)))
 end;
 
+procedure BackgroundColor(value: TConsoleColour);
+begin
+  SetAttr(word((GetAttr and $FF0F) or (ord(value) shl 4)))
+end;
+
 procedure ResetColour;
 begin
   SetAttr(DefaultAttr)
