@@ -11,6 +11,12 @@ const
   AppVersion = '0.2';
   WordListFile = 'count_1w.txt';
 
+  LightGrey = Crt.LightGray;
+  DarkGrey = Crt.DarkGray;
+  AccentColour = LightGreen;
+  ErrorColour = LightRed;
+  RegularColour = LightGrey;
+
   MinWordLength = 3;
   SearchLimit = 100;
   ItemsPerRow = 4;
