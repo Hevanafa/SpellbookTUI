@@ -7,17 +7,35 @@ uses
   SysUtils, Classes, Math, Windows, StrUtils;
 
 type
-  TConsoleColour = ();
+  { Got the idea from C#'s ConsoleColor }
+  TConsoleColour = (
+    Black,
+    DarkBlue,
+    DarkGreen,
+    DarkCyan,
+    DarkRed,
+    DarkMagenta,
+    DarkYellow,
+    Gray,
+    DarkGray,
+    Blue,
+    Green,
+    Cyan,
+    Red,
+    Magenta,
+    Yellow,
+    White
+  );
 
 const
   AppName = 'SpellbookTUI';
   AppVersion = '0.2';
   WordListFile = 'count_1w.txt';
 
-  LightGrey = Crt.LightGray;
-  DarkGrey = Crt.DarkGray;
-  AccentColour = LightGreen;
-  ErrorColour = LightRed;
+  LightGrey = Gray;
+  DarkGrey = DarkGray;
+  AccentColour = Green;
+  ErrorColour = Red;
   RegularColour = LightGrey;
   BoldColour = White;
 
