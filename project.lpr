@@ -71,7 +71,6 @@ var
 
 procedure Cls;
 var
-  hOut: HANDLE;
   info: TCONSOLESCREENBUFFERINFO;
   origin: TCOORD;
   cells, written: longword;
@@ -107,6 +106,11 @@ end;
 procedure ForegroundColour(value: TConsoleColour);
 begin
   SetAttr(word((GetAttr and $FFF0) or ord(value)))
+end;
+
+procedure ResetColour;
+begin
+  SetAttr(DefaultAttr)
 end;
 
 function ExeRelative(const filename: string): string;
@@ -366,6 +370,9 @@ end;
 var
   a: longint;
 begin
+  hOut := GetStdHandle(STD_OUTPUT_HANDLE);
+  DefaultAttr := GetAttr;
+
   ForegroundColour(AccentColour);
 
   for a:=0 to high(AsciiArt) do begin
@@ -401,5 +408,7 @@ begin
   MainLoop;
 
   wordlist.Free;
+
+  ResetColour
 end.
 
