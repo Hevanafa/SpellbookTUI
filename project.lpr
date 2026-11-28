@@ -31,6 +31,7 @@ const
   AppName = 'SpellbookTUI';
   AppVersion = '0.2';
   WordListFile = 'count_1w.txt';
+  MinBufferWidth = 80;
 
   LightGrey = Gray;
   DarkGrey = DarkGray;
@@ -428,6 +429,19 @@ begin
   searchMode := SearchModeStartsWith;
   PrintSearchSettings;
   WriteLn;
+
+  if BufferWidth < MinBufferWidth then begin
+    ForegroundColour(Yellow);
+
+    writeln(format(
+      'The minimum buffer width is %d, yours is %d', [
+        MinBufferWidth, BufferWidth
+      ]));
+
+    writeln('The results layout may not be displayed correctly');
+
+    writeln
+  end;
 
   MainLoop;
 
