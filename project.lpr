@@ -16,6 +16,7 @@ const
   AccentColour = LightGreen;
   ErrorColour = LightRed;
   RegularColour = LightGrey;
+  BoldColour = White;
 
   MinWordLength = 3;
   SearchLimit = 100;
@@ -64,7 +65,7 @@ begin
   }
   fullPath := ExeRelative(WordListFile);
 
-  TextColor(LightGray);
+  TextColor(RegularColour);
   writeln(format('Loading word list %s...', [WordListFile]));
 
   if not FileExists(fullPath) then begin
@@ -115,10 +116,10 @@ procedure SetSearchMode(const value: TSearchMode);
 begin
   searchMode := value;
 
-  TextColor(white);
+  TextColor(RegularColour);
   Write('Search mode has been changed to: ');
 
-  TextColor(LightGreen);
+  TextColor(AccentColour);
   Write(GetSearchModeName(value));
 
   WriteLn
@@ -135,7 +136,7 @@ end;
 
 procedure PrintHelpPage;
 begin
-  TextColor(LightGray);
+  TextColor(RegularColour);
 
   WriteLn(
     'Any input without a dot prefix triggers a search' + LineEnding +
@@ -153,16 +154,16 @@ end;
 
 procedure PrintSearchSettings;
 begin
-  TextColor(LightGreen);
+  TextColor(AccentColour);
   Write(UpperCase(GetSearchModeName(searchMode)));
 
-  TextColor(LightGray);
+  TextColor(RegularColour);
   Write(
     format('  |  Length: %d+  |  Limit: %d', [
       MinWordLength, SearchLimit
     ]));
 
-  writeln
+  WriteLn
 end;
 
 procedure MainLoop;
@@ -182,7 +183,7 @@ begin
     Write('spellbook> ');
     Flush(stdout);
 
-    TextColor(white);
+    TextColor(BoldColour);
     ReadLn(prompt);
 
     prompt := LowerCase(Trim(prompt));
@@ -208,7 +209,7 @@ begin
         PrintSearchSettings
 
       else begin
-        TextColor(DarkGray);
+        TextColor(ErrorColour);
         WriteLn('Unknown command: ' + prompt);
       end;
     end else begin
@@ -267,23 +268,16 @@ begin
           endHighlight := startHighlight + length(prompt);
 
           if startHighlight > 1 then begin
-            TextColor(White);
+            TextColor(BoldColour);
             write(copy(filtered[a], 1, startHighlight - 1));
           end;
 
-          TextColor(LightGreen);
+          TextColor(AccentColour);
           write(copy(filtered[a], startHighlight, length(prompt)));
 
-          TextColor(white);
+          TextColor(BoldColour);
           write(copy(filtered[a], endHighlight));
 
-          {
-          TextColor(DarkGray);
-          if a < limit then
-            write('  |  ');
-          }
-
-          { if longest - length(filtered[a]) > 0 then }
           write(PadRight('', longest - length(filtered[a]) + ColumnGap));
 
           if a mod ItemsPerRow = ItemsPerRow - 1 then
@@ -293,7 +287,7 @@ begin
         if (limit + 1) mod ItemsPerRow > 0 then
           writeln
       end else begin
-        TextColor(LightGray);
+        TextColor(RegularColour);
         WriteLn('Found 0 results');
       end;
     end;
@@ -310,19 +304,19 @@ end;
 var
   a: longint;
 begin
-  TextColor(LightGreen);
+  TextColor(AccentColour);
 
   for a:=0 to high(AsciiArt) do begin
-    TextColor(LightGreen);
-    write(AsciiArt[a]);
+    TextColor(AccentColour);
+    Write(AsciiArt[a]);
 
-    TextColor(white);
-    write('  ');
+    TextColor(BoldColour);
+    Write('  ');
 
     case a of
       1: Write(format('%s v%s', [AppName, AppVersion]));
-      2: write('Word Search Utility');
-      4: write('By Hevanafa (Nov 2026)');
+      2: Write('Word Search Utility');
+      4: Write('By Hevanafa (Nov 2026)');
     end;
 
     writeln
@@ -332,10 +326,10 @@ begin
 
   LoadWordList;
 
-  TextColor(LightGreen);
+  TextColor(AccentColour);
   writeln(format('Lexicon loaded: %s entries', [FormatThousands(wordlist.Count)]));
 
-  TextColor(LightGray);
+  TextColor(RegularColour);
   writeln('Type .help for available commands');
 
   searchMode := SearchModeStartsWith;
