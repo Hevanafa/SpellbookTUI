@@ -20,7 +20,7 @@ const
 
   MinWordLength = 3;
   SearchLimit = 100;
-  ItemsPerRow = 4;
+  MaxItemsPerRow = 4;
   ColumnGap = 2;
 
   AsciiArt: TStringArray = (
@@ -280,11 +280,11 @@ begin
 
           write(PadRight('', longest - length(filtered[a]) + ColumnGap));
 
-          if a mod ItemsPerRow = ItemsPerRow - 1 then
+          if a mod MaxItemsPerRow = MaxItemsPerRow - 1 then
             writeln;
         end;
 
-        if (limit + 1) mod ItemsPerRow > 0 then
+        if (limit + 1) mod MaxItemsPerRow > 0 then
           writeln
       end else begin
         TextColor(RegularColour);
