@@ -257,7 +257,7 @@ var
   a, limit: longint;
   done: boolean;
   startHighlight, endHighlight: longint;
-  longest, columnWidth: longint;
+  longest, columnWidth, columnCount: longint;
 begin
   filtered := TStringList.create;
   done := false;
@@ -348,6 +348,8 @@ begin
             longest := length(filtered[a]);
 
         columnWidth := longest + ColumnGap;
+        columnCount := max(1, min(MaxItemsPerRow, BufferWidth div columnWidth));
+        columnWidth := BufferWidth div columnCount;
 
         for a:=0 to limit do begin
           startHighlight := pos(prompt, filtered[a]);
@@ -366,8 +368,8 @@ begin
 
           write(PadRight('', columnWidth - length(filtered[a])));
 
-          if a mod MaxItemsPerRow = MaxItemsPerRow - 1 then
-            writeln;
+          { if a mod MaxItemsPerRow = MaxItemsPerRow - 1 then
+            writeln; }
         end;
 
         if (limit + 1) mod MaxItemsPerRow > 0 then
